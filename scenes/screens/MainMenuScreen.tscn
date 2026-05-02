@@ -1,0 +1,87 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/main_menu_screen.gd" id="1_script"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 76
+font_color = Color(1, 1, 1, 1)
+outline_size = 10
+outline_color = Color(0.02, 0.16, 0.24, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_body"]
+font_size = 28
+font_color = Color(0.9, 0.98, 1, 1)
+outline_size = 5
+outline_color = Color(0.02, 0.16, 0.24, 1)
+
+[node name="MainMenuScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Water" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.045, 0.45, 0.66, 1)
+
+[node name="LightBandTop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 160.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.31, 0.84, 0.91, 0.42)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "Grow Up"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_title")
+
+[node name="SubtitleLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "Eat small. Dodge big. Keep growing."
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_body")
+
+[node name="PlayButton" type="Button" parent="Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 70)
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 64)
+text = "Settings"
+
+[node name="HowToPlayButton" type="Button" parent="Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 64)
+text = "How To Play"
+
+[connection signal="pressed" from="Center/VBox/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Center/VBox/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Center/VBox/HowToPlayButton" to="." method="_on_how_to_play_pressed"]

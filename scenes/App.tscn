@@ -1,0 +1,41 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/app.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://scenes/screens/MainMenuScreen.tscn" id="2_main_menu"]
+[ext_resource type="PackedScene" path="res://scenes/screens/GameScreen.tscn" id="3_game"]
+[ext_resource type="PackedScene" path="res://scenes/screens/SettingsScreen.tscn" id="4_settings"]
+[ext_resource type="PackedScene" path="res://scenes/screens/HowToPlayScreen.tscn" id="5_how_to_play"]
+[ext_resource type="PackedScene" path="res://scenes/screens/PauseMenuScreen.tscn" id="6_pause"]
+[ext_resource type="PackedScene" path="res://scenes/screens/GameOverScreen.tscn" id="7_game_over"]
+
+[node name="App" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+main_menu_scene = ExtResource("2_main_menu")
+game_screen_scene = ExtResource("3_game")
+settings_screen_scene = ExtResource("4_settings")
+how_to_play_screen_scene = ExtResource("5_how_to_play")
+pause_menu_scene = ExtResource("6_pause")
+game_over_scene = ExtResource("7_game_over")
+
+[node name="ScreenRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OverlayRoot" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

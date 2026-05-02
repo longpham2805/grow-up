@@ -1,4 +1,8 @@
 extends Node2D
+class_name GameScreen
+
+signal pause_requested
+signal game_over(score: int)
 
 @export var player_scene: PackedScene
 @export var fish_scene: PackedScene
@@ -6,26 +10,52 @@ extends Node2D
 const SPAWN_MARGIN := 96.0
 
 var _rng := RandomNumberGenerator.new()
+var _settings: Dictionary = {
+	"show_hints": true,
+	"drag_sensitivity": 1.0,
+}
 var _player: PlayerFish
+var _player_base_swim_speed := 760.0
 var _score: int = 0
 var _level: int = 1
 var _elapsed: float = 0.0
 var _food_timer: float = 0.0
 var _hazard_timer: float = 5.0
 var _game_over: bool = false
+var _paused: bool = false
 
 @onready var _water: ColorRect = $Water
 @onready var _light_band: ColorRect = $LightBandTop
 @onready var _deep_band: ColorRect = $DeepBandBottom
 @onready var _playfield: Node2D = $Playfield
-@onready var _hud: HUD = $HUD
+@onready var _hud = $GameHud
 
 func _ready() -> void:
 	_rng.randomize()
 	get_viewport().size_changed.connect(_resize_background)
-	_hud.restart_requested.connect(start_game)
+	_hud.pause_requested.connect(_on_pause_requested)
 	_resize_background()
 	start_game()
+
+
+func set_settings(settings: Dictionary) -> void:
+	_settings = settings.duplicate()
+	if is_node_ready():
+		_apply_settings()
+
+
+func restart_game() -> void:
+	start_game()
+
+
+func set_game_paused(paused: bool) -> void:
+	_paused = paused
+	if not is_node_ready():
+		return
+
+	_set_playfield_active(not _paused and not _game_over)
+	if is_instance_valid(_player):
+		_player.set_controls_enabled(not _paused and not _game_over)
 
 
 func start_game() -> void:
@@ -37,6 +67,7 @@ func start_game() -> void:
 	_player = player_scene.instantiate() as PlayerFish
 	_playfield.add_child(_player)
 	_player.reset_to(Vector2(viewport_size.x * 0.5, viewport_size.y * 0.58))
+	_player_base_swim_speed = _player.swim_speed
 
 	_score = 0
 	_level = 1
@@ -44,12 +75,14 @@ func start_game() -> void:
 	_food_timer = 0.25
 	_hazard_timer = 5.0
 	_game_over = false
-	_hud.hide_game_over()
+	_paused = false
+	_set_playfield_active(true)
+	_apply_settings()
 	_hud.set_stats(_score, _level)
 
 
 func _process(delta: float) -> void:
-	if _game_over or not is_instance_valid(_player):
+	if _paused or _game_over or not is_instance_valid(_player):
 		return
 
 	_elapsed += delta
@@ -148,8 +181,10 @@ func _eat_fish(fish: Fish) -> void:
 
 func _end_game() -> void:
 	_game_over = true
+	_set_playfield_active(false)
 	_player.die()
-	_hud.show_game_over(_score)
+	_hud.set_hint_visible(false)
+	game_over.emit(_score)
 
 
 func _update_level() -> void:
@@ -162,3 +197,21 @@ func _resize_background() -> void:
 	_light_band.size = Vector2(viewport_size.x, viewport_size.y * 0.18)
 	_deep_band.position = Vector2(0.0, viewport_size.y * 0.74)
 	_deep_band.size = Vector2(viewport_size.x, viewport_size.y * 0.26)
+
+
+func _apply_settings() -> void:
+	_hud.set_hint_visible(bool(_settings.get("show_hints", true)) and not _game_over)
+	if is_instance_valid(_player):
+		_player.swim_speed = _player_base_swim_speed * float(_settings.get("drag_sensitivity", 1.0))
+		_player.set_controls_enabled(not _paused and not _game_over)
+
+
+func _set_playfield_active(active: bool) -> void:
+	_playfield.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
+
+
+func _on_pause_requested() -> void:
+	if _game_over:
+		return
+
+	pause_requested.emit()

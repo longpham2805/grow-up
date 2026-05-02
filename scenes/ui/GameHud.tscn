@@ -1,0 +1,96 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/game_hud.gd" id="1_script"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_top"]
+font_size = 30
+font_color = Color(1, 1, 1, 1)
+outline_size = 6
+outline_color = Color(0.02, 0.16, 0.24, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_body"]
+font_size = 28
+font_color = Color(1, 1, 1, 1)
+outline_size = 5
+outline_color = Color(0.02, 0.16, 0.24, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pause"]
+bg_color = Color(0.02, 0.16, 0.24, 0.72)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="GameHud" type="CanvasLayer"]
+script = ExtResource("1_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ScoreLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -330.0
+offset_top = 22.0
+offset_right = -30.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "Score 0"
+label_settings = SubResource("LabelSettings_top")
+
+[node name="SizeLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 30.0
+offset_top = 22.0
+offset_right = 330.0
+offset_bottom = 66.0
+grow_horizontal = 2
+text = "Size 1"
+horizontal_alignment = 2
+label_settings = SubResource("LabelSettings_top")
+
+[node name="PauseButton" type="Button" parent="Root"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -150.0
+offset_top = 18.0
+offset_right = -28.0
+offset_bottom = 66.0
+grow_horizontal = 0
+text = "Pause"
+theme_override_styles/normal = SubResource("StyleBoxFlat_pause")
+
+[node name="HintLabel" type="Label" parent="Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -330.0
+offset_top = -82.0
+offset_right = 330.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Drag to swim"
+horizontal_alignment = 1
+label_settings = SubResource("LabelSettings_body")
+
+[connection signal="pressed" from="Root/PauseButton" to="." method="_on_pause_pressed"]

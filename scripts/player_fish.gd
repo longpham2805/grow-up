@@ -8,6 +8,7 @@ class_name PlayerFish
 var size_value: float = 1.0
 var target_position: Vector2 = Vector2.ZERO
 var alive: bool = true
+var controls_enabled: bool = true
 
 var _dragging: bool = false
 var _wiggle_time: float = 0.0
@@ -21,12 +22,20 @@ func _ready() -> void:
 
 func reset_to(spawn_position: Vector2) -> void:
 	alive = true
+	controls_enabled = true
 	_dragging = false
 	size_value = starting_size
 	position = spawn_position
 	target_position = spawn_position
 	show()
 	_update_size()
+
+
+func set_controls_enabled(enabled: bool) -> void:
+	controls_enabled = enabled
+	if not controls_enabled:
+		_dragging = false
+		target_position = position
 
 
 func grow(amount: float) -> void:
@@ -39,7 +48,7 @@ func get_radius() -> float:
 
 
 func _input(event: InputEvent) -> void:
-	if not alive:
+	if not alive or not controls_enabled:
 		return
 
 	if event is InputEventScreenTouch:
@@ -57,7 +66,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if not alive:
+	if not alive or not controls_enabled:
 		return
 
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
