@@ -15,7 +15,8 @@ The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragg
 - Drag the player fish to swim.
 - Eat smaller fish to gain score and grow.
 - Avoid bigger fish; touching one ends the run.
-- As score and time increase, fish spawn faster and hazards arrive more often.
+- Reach score goals to move through five sample levels.
+- Each level changes the water environment, fish colors, fish size ranges, spawn timing, and hazard pressure.
 - Use pause, retry, and main menu screens to move in and out of a run.
 
 ## Project Shape
@@ -23,6 +24,7 @@ The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragg
 - `scenes/App.tscn` is the app root and owns screen navigation.
 - `scenes/screens/MainMenuScreen.tscn` is the launch screen.
 - `scenes/screens/GameScreen.tscn` owns the main loop, water background, spawning, and collision checks.
+- `scripts/screens/game_screen.gd` contains the sample level catalog and works like a small level manager.
 - `scenes/screens/SettingsScreen.tscn` stores simple local settings for hints and drag sensitivity.
 - `scenes/screens/PauseMenuScreen.tscn` and `scenes/screens/GameOverScreen.tscn` are gameplay overlays.
 - `scenes/ui/GameHud.tscn` displays score, size, touch hint, and pause.

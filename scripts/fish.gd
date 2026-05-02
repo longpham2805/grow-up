@@ -10,6 +10,7 @@ var score_value: int = 1
 var is_danger: bool = false
 var speed: float = 140.0
 var drift: Vector2 = Vector2.LEFT
+var body_color: Color = Color(0.0, 0.0, 0.0, 0.0)
 
 var _bob_seed: float = 0.0
 
@@ -21,7 +22,7 @@ func _ready() -> void:
 	_update_visual()
 
 
-func setup(spawn_position: Vector2, direction: Vector2, new_size: float, points: int, danger: bool, new_speed: float) -> void:
+func setup(spawn_position: Vector2, direction: Vector2, new_size: float, points: int, danger: bool, new_speed: float, new_body_color: Color = Color(0.0, 0.0, 0.0, 0.0)) -> void:
 	position = spawn_position
 	drift = direction.normalized()
 	if drift == Vector2.ZERO:
@@ -30,6 +31,7 @@ func setup(spawn_position: Vector2, direction: Vector2, new_size: float, points:
 	score_value = points
 	is_danger = danger
 	speed = new_speed
+	body_color = new_body_color
 	if is_node_ready():
 		_update_visual()
 
@@ -53,7 +55,9 @@ func _process(delta: float) -> void:
 
 func _update_visual() -> void:
 	scale = Vector2.ONE * fish_size
-	if is_danger:
+	if body_color.a > 0.0:
+		_body.modulate = body_color
+	elif is_danger:
 		_body.modulate = Color(1.0, 0.29, 0.25, 1.0)
 	elif fish_size < 0.7:
 		_body.modulate = Color(0.98, 0.82, 0.26, 1.0)
@@ -61,4 +65,3 @@ func _update_visual() -> void:
 		_body.modulate = Color(0.46, 0.93, 0.54, 1.0)
 	else:
 		_body.modulate = Color(0.98, 0.52, 0.91, 1.0)
-
