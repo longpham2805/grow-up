@@ -8,6 +8,18 @@ signal game_over(score: int)
 @export var fish_scene: PackedScene
 
 const SPAWN_MARGIN := 96.0
+const FISH_TYPE_SCENES := {
+	"minnow": preload("res://scenes/fish_types/MinnowFish.tscn"),
+	"clownfish": preload("res://scenes/fish_types/ClownFish.tscn"),
+	"tang": preload("res://scenes/fish_types/TangFish.tscn"),
+	"angelfish": preload("res://scenes/fish_types/AngelFish.tscn"),
+	"puffer": preload("res://scenes/fish_types/PufferFish.tscn"),
+	"lantern": preload("res://scenes/fish_types/LanternFish.tscn"),
+	"eel": preload("res://scenes/fish_types/EelFish.tscn"),
+	"lionfish": preload("res://scenes/fish_types/LionFish.tscn"),
+	"barracuda": preload("res://scenes/fish_types/BarracudaFish.tscn"),
+	"shark": preload("res://scenes/fish_types/SharkFish.tscn"),
+}
 
 var _levels: Array[Dictionary] = [
 	{
@@ -28,6 +40,7 @@ var _levels: Array[Dictionary] = [
 		"food_speed_max": 135.0,
 		"food_speed_time": 1.25,
 		"food_color": Color(0.98, 0.82, 0.26, 1.0),
+		"food_types": ["minnow", "clownfish", "tang"],
 		"hazard_delay": 8.0,
 		"hazard_interval_base": 5.4,
 		"hazard_interval_floor": 3.1,
@@ -39,6 +52,7 @@ var _levels: Array[Dictionary] = [
 		"hazard_speed_max": 145.0,
 		"hazard_speed_time": 0.90,
 		"hazard_color": Color(1.0, 0.29, 0.25, 1.0),
+		"hazard_types": ["lionfish", "barracuda"],
 	},
 	{
 		"name": "Coral Reef",
@@ -58,6 +72,7 @@ var _levels: Array[Dictionary] = [
 		"food_speed_max": 160.0,
 		"food_speed_time": 1.45,
 		"food_color": Color(0.46, 0.93, 0.54, 1.0),
+		"food_types": ["clownfish", "tang", "angelfish", "puffer"],
 		"hazard_delay": 5.5,
 		"hazard_interval_base": 4.8,
 		"hazard_interval_floor": 2.55,
@@ -69,6 +84,7 @@ var _levels: Array[Dictionary] = [
 		"hazard_speed_max": 170.0,
 		"hazard_speed_time": 1.00,
 		"hazard_color": Color(1.0, 0.42, 0.22, 1.0),
+		"hazard_types": ["lionfish", "barracuda", "eel"],
 	},
 	{
 		"name": "Kelp Forest",
@@ -88,6 +104,7 @@ var _levels: Array[Dictionary] = [
 		"food_speed_max": 180.0,
 		"food_speed_time": 1.60,
 		"food_color": Color(0.80, 0.94, 0.28, 1.0),
+		"food_types": ["tang", "angelfish", "lantern", "puffer"],
 		"hazard_delay": 4.2,
 		"hazard_interval_base": 4.15,
 		"hazard_interval_floor": 2.20,
@@ -99,6 +116,7 @@ var _levels: Array[Dictionary] = [
 		"hazard_speed_max": 190.0,
 		"hazard_speed_time": 1.08,
 		"hazard_color": Color(0.82, 0.32, 0.95, 1.0),
+		"hazard_types": ["eel", "barracuda", "shark"],
 	},
 	{
 		"name": "Open Current",
@@ -118,6 +136,7 @@ var _levels: Array[Dictionary] = [
 		"food_speed_max": 205.0,
 		"food_speed_time": 1.75,
 		"food_color": Color(0.98, 0.52, 0.91, 1.0),
+		"food_types": ["lantern", "angelfish", "puffer", "clownfish"],
 		"hazard_delay": 3.2,
 		"hazard_interval_base": 3.55,
 		"hazard_interval_floor": 1.90,
@@ -129,6 +148,7 @@ var _levels: Array[Dictionary] = [
 		"hazard_speed_max": 220.0,
 		"hazard_speed_time": 1.16,
 		"hazard_color": Color(1.0, 0.62, 0.18, 1.0),
+		"hazard_types": ["barracuda", "shark", "eel", "lionfish"],
 	},
 	{
 		"name": "Abyss Run",
@@ -148,6 +168,7 @@ var _levels: Array[Dictionary] = [
 		"food_speed_max": 235.0,
 		"food_speed_time": 1.90,
 		"food_color": Color(0.35, 0.88, 1.0, 1.0),
+		"food_types": ["lantern", "puffer", "tang"],
 		"hazard_delay": 2.4,
 		"hazard_interval_base": 3.05,
 		"hazard_interval_floor": 1.70,
@@ -159,6 +180,7 @@ var _levels: Array[Dictionary] = [
 		"hazard_speed_max": 250.0,
 		"hazard_speed_time": 1.25,
 		"hazard_color": Color(1.0, 0.18, 0.48, 1.0),
+		"hazard_types": ["shark", "eel", "barracuda"],
 	},
 ]
 
@@ -275,7 +297,7 @@ func _spawn_food() -> void:
 		float(level["food_speed_min"]),
 		float(level["food_speed_max"]) + _level_elapsed * float(level["food_speed_time"])
 	)
-	_spawn_fish(food_size, points, false, speed, level["food_color"])
+	_spawn_fish(food_size, points, false, speed, level["food_color"], level.get("food_types", []))
 
 
 func _spawn_hazard() -> void:
@@ -288,15 +310,28 @@ func _spawn_hazard() -> void:
 		float(level["hazard_speed_min"]),
 		float(level["hazard_speed_max"]) + _level_elapsed * float(level["hazard_speed_time"])
 	)
-	_spawn_fish(hazard_size, maxi(4, roundi(hazard_size * 16.0)), true, speed, level["hazard_color"])
+	_spawn_fish(hazard_size, maxi(4, roundi(hazard_size * 16.0)), true, speed, level["hazard_color"], level.get("hazard_types", []))
 
 
-func _spawn_fish(fish_size: float, points: int, danger: bool, speed: float, body_color: Color) -> void:
+func _spawn_fish(fish_size: float, points: int, danger: bool, speed: float, body_color: Color, type_pool: Array = []) -> void:
 	var viewport_size := get_viewport_rect().size
 	var spawn_data := _pick_edge_spawn(viewport_size)
-	var fish := fish_scene.instantiate() as Fish
-	fish.setup(spawn_data["position"], spawn_data["direction"], fish_size, points, danger, speed, body_color)
+	var selected_scene := _pick_fish_scene(type_pool)
+	var fish := selected_scene.instantiate() as Fish
+	if fish == null:
+		return
+
+	fish.setup(spawn_data["position"], spawn_data["direction"], fish_size, points, danger, speed, body_color, _player)
 	_playfield.add_child(fish)
+
+
+func _pick_fish_scene(type_pool: Array) -> PackedScene:
+	if type_pool.is_empty():
+		return fish_scene
+
+	var type_name := str(type_pool[_rng.randi_range(0, type_pool.size() - 1)])
+	var selected_scene: PackedScene = FISH_TYPE_SCENES.get(type_name, fish_scene)
+	return selected_scene
 
 
 func _pick_edge_spawn(viewport_size: Vector2) -> Dictionary:

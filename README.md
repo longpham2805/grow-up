@@ -16,7 +16,7 @@ The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragg
 - Eat smaller fish to gain score and grow.
 - Avoid bigger fish; touching one ends the run.
 - Reach score goals to move through five sample levels.
-- Each level changes the water environment, fish colors, fish size ranges, spawn timing, and hazard pressure.
+- Each level changes the water environment, fish type pools, fish size ranges, spawn timing, and hazard pressure.
 - Use pause, retry, and main menu screens to move in and out of a run.
 
 ## Project Shape
@@ -29,7 +29,8 @@ The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragg
 - `scenes/screens/PauseMenuScreen.tscn` and `scenes/screens/GameOverScreen.tscn` are gameplay overlays.
 - `scenes/ui/GameHud.tscn` displays score, size, touch hint, and pause.
 - `scenes/PlayerFish.tscn` is the draggable player.
-- `scenes/Fish.tscn` is reused for edible fish and larger hazards.
+- `scenes/Fish.tscn` and `scripts/fish.gd` define the base NPC fish.
+- `scenes/fish_types/*.tscn` and `scripts/fish_types/*.gd` define 10 fish subclasses with unique colors, scoring, and movement styles.
 - `assets/fish.svg` and `assets/icon.svg` are lightweight placeholder art.
 
 ## Validation Notes
