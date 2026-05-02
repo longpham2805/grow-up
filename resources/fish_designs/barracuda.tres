@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "barracuda"
+display_name = "Barracuda"
+role = "Fast burst hazard that cuts across the screen."
+personality = "Sharp, direct, and impatient."
+silhouette = "Long silver body with narrow fins and a pointed read."
+animation_notes = "Low bob with quick tail snaps during burst windows."
+body_scale = Vector2(1.12, 0.48)
+primary_color = Color(0.72, 0.88, 0.94, 1)
+accent_color = Color(0.55, 0.74, 0.82, 1)
+fin_color = Color(0.7, 0.88, 0.94, 0.6)
+pattern_color = Color(0.22, 0.38, 0.45, 0.28)
+pattern = "countershade"
+pattern_count = 1
+tail_position = Vector2(-64, 0)
+tail_scale = Vector2(0.86, 0.62)
+top_fin_scale = Vector2(0.64, 0.36)
+bottom_fin_scale = Vector2(0.58, 0.32)
+swim_style = "burst"
+swim_frequency = 10.0
+tail_amplitude = 0.2
+body_amplitude = 0.025
+fin_amplitude = 0.06
+bob_amplitude = 1.8
+bob_frequency = 10.0

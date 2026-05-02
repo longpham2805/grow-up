@@ -20,11 +20,3 @@ func _get_motion_delta(delta: float) -> Vector2:
 	var side := Vector2(-drift.y, drift.x)
 	var slither := side * sin(_age * 8.8 + _bob_seed) * 74.0 * _slither_sign
 	return (drift * speed + slither) * delta
-
-
-func _get_visual_rotation() -> float:
-	return sin(_age * 8.8 + _bob_seed) * 0.10
-
-
-func _get_body_color() -> Color:
-	return Color(0.43, 0.42, 0.88, 1.0)

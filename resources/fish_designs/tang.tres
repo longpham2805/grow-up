@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "tang"
+display_name = "Tang"
+role = "Mid-speed reef fish that drifts with the current."
+personality = "Smooth, curious, and cleanly readable."
+silhouette = "Disc-like blue body with a neat triangular tail."
+animation_notes = "Smooth current glide with a modest tail wave."
+body_scale = Vector2(0.94, 0.82)
+primary_color = Color(0.28, 0.72, 1, 1)
+accent_color = Color(1, 0.84, 0.2, 1)
+fin_color = Color(0.18, 0.5, 0.95, 0.78)
+pattern_color = Color(0.08, 0.32, 0.76, 0.32)
+pattern = "countershade"
+pattern_count = 1
+tail_position = Vector2(-55, 0)
+tail_scale = Vector2(0.88, 0.88)
+top_fin_scale = Vector2(0.85, 0.72)
+bottom_fin_scale = Vector2(0.82, 0.62)
+swim_style = "glide"
+swim_frequency = 4.2
+tail_amplitude = 0.16
+body_amplitude = 0.04
+fin_amplitude = 0.06
+bob_amplitude = 4.0
+bob_frequency = 4.2

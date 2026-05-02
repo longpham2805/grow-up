@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "eel"
+display_name = "Eel"
+role = "Hazard that bends across the lane."
+personality = "Slippery, strange, and hard to read at first."
+silhouette = "Long narrow body, tiny fins, whip-like tail."
+animation_notes = "Large tail wave and narrow body rotation sell the slither."
+body_scale = Vector2(1.18, 0.42)
+primary_color = Color(0.43, 0.42, 0.88, 1)
+accent_color = Color(0.34, 0.31, 0.76, 1)
+fin_color = Color(0.52, 0.52, 1, 0.58)
+pattern_color = Color(0.18, 0.16, 0.42, 0.34)
+pattern = "countershade"
+pattern_count = 1
+tail_position = Vector2(-66, 0)
+tail_scale = Vector2(0.92, 0.46)
+top_fin_scale = Vector2(0.7, 0.25)
+bottom_fin_scale = Vector2(0.62, 0.22)
+swim_style = "slither"
+swim_frequency = 8.8
+tail_amplitude = 0.3
+body_amplitude = 0.1
+fin_amplitude = 0.04
+bob_amplitude = 3.0
+bob_frequency = 7.0

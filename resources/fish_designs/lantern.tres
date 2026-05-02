@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "lantern"
+display_name = "Lanternfish"
+role = "Deep-water reward fish with a glow read."
+personality = "Mysterious, calm, and valuable."
+silhouette = "Small deep-sea body with a soft glow cue."
+animation_notes = "Slow vertical drift with a breathing glow pulse."
+body_scale = Vector2(0.84, 0.68)
+primary_color = Color(0.35, 0.95, 0.92, 1)
+accent_color = Color(0.22, 0.74, 0.9, 1)
+fin_color = Color(0.25, 0.98, 0.92, 0.62)
+pattern_color = Color(0.68, 1, 0.92, 0.26)
+pattern = "glow"
+pattern_count = 1
+tail_position = Vector2(-50, 0)
+tail_scale = Vector2(0.72, 0.7)
+top_fin_scale = Vector2(0.62, 0.5)
+bottom_fin_scale = Vector2(0.58, 0.48)
+swim_style = "hover"
+swim_frequency = 5.5
+tail_amplitude = 0.14
+body_amplitude = 0.025
+fin_amplitude = 0.08
+bob_amplitude = 6.0
+bob_frequency = 2.8
+pulse_amplitude = 0.04
+pulse_frequency = 5.5

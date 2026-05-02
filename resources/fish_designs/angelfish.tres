@@ -1,0 +1,33 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "angelfish"
+display_name = "Angelfish"
+role = "Elegant higher-value food fish."
+personality = "Calm, graceful, and fancy."
+silhouette = "Tall diamond body with long waving fins."
+animation_notes = "Slow full-body glide; fins lag behind the body like cloth."
+body_scale = Vector2(0.86, 1.05)
+primary_color = Color(0.86, 0.56, 1, 1)
+accent_color = Color(0.96, 0.78, 1, 1)
+fin_color = Color(0.92, 0.68, 1, 0.64)
+pattern_color = Color(1, 1, 1, 0.44)
+pattern = "stripes"
+pattern_count = 3
+tail_position = Vector2(-52, 0)
+tail_scale = Vector2(0.72, 1.18)
+top_fin_position = Vector2(-6, -30)
+top_fin_scale = Vector2(1.08, 1.25)
+bottom_fin_position = Vector2(5, 29)
+bottom_fin_scale = Vector2(1.0, 1.18)
+swim_style = "glide"
+swim_frequency = 3.0
+tail_amplitude = 0.13
+body_amplitude = 0.05
+fin_amplitude = 0.12
+fin_lag = 1.0
+bob_amplitude = 7.0
+bob_frequency = 3.0

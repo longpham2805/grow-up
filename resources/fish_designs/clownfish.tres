@@ -1,0 +1,30 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "clownfish"
+display_name = "Clownfish"
+role = "Readable early food fish with a playful path."
+personality = "Bright, bouncy, and a little silly."
+silhouette = "Compact rounded body with clear vertical bars."
+animation_notes = "Medium tail wave with a side-to-side zigzag."
+body_scale = Vector2(0.88, 0.74)
+primary_color = Color(1, 0.48, 0.18, 1)
+accent_color = Color(1, 0.72, 0.32, 1)
+fin_color = Color(1, 0.68, 0.3, 0.82)
+pattern_color = Color(1, 1, 1, 0.72)
+pattern = "bars"
+pattern_count = 3
+tail_position = Vector2(-52, 0)
+tail_scale = Vector2(0.82, 0.82)
+top_fin_scale = Vector2(0.78, 0.72)
+bottom_fin_scale = Vector2(0.72, 0.62)
+swim_style = "zigzag"
+swim_frequency = 7.4
+tail_amplitude = 0.22
+body_amplitude = 0.08
+fin_amplitude = 0.1
+bob_amplitude = 4.5
+bob_frequency = 6.8

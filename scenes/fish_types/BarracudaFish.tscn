@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/Fish.tscn" id="1_base"]
 [ext_resource type="Script" path="res://scripts/fish_types/barracuda_fish.gd" id="2_script"]
+[ext_resource type="Resource" path="res://resources/fish_designs/barracuda.tres" id="3_design"]
 
 [node name="BarracudaFish" instance=ExtResource("1_base")]
 script = ExtResource("2_script")
+design = ExtResource("3_design")

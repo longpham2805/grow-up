@@ -1,0 +1,32 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+
+[resource]
+script = ExtResource("1_design")
+id = "puffer"
+display_name = "Pufferfish"
+role = "Slow but valuable rounded fish."
+personality = "Awkward, defensive, and chunky."
+silhouette = "Round body, tiny fins, tiny tail."
+animation_notes = "Pulses as it pushes forward; fins flutter more than the tail."
+body_scale = Vector2(0.9, 0.98)
+primary_color = Color(0.95, 0.87, 0.34, 1)
+accent_color = Color(0.88, 0.72, 0.2, 1)
+fin_color = Color(0.98, 0.86, 0.34, 0.72)
+pattern_color = Color(0.47, 0.39, 0.13, 0.42)
+pattern = "spots"
+pattern_count = 5
+tail_position = Vector2(-48, 0)
+tail_scale = Vector2(0.52, 0.58)
+top_fin_scale = Vector2(0.48, 0.42)
+bottom_fin_scale = Vector2(0.45, 0.4)
+swim_style = "hover"
+swim_frequency = 4.0
+tail_amplitude = 0.1
+body_amplitude = 0.02
+fin_amplitude = 0.16
+bob_amplitude = 5.0
+bob_frequency = 3.0
+pulse_amplitude = 0.1
+pulse_frequency = 4.0

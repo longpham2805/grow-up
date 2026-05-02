@@ -30,8 +30,21 @@ The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragg
 - `scenes/ui/GameHud.tscn` displays score, size, touch hint, and pause.
 - `scenes/PlayerFish.tscn` is the draggable player.
 - `scenes/Fish.tscn` and `scripts/fish.gd` define the base NPC fish.
-- `scenes/fish_types/*.tscn` and `scripts/fish_types/*.gd` define 10 fish subclasses with unique colors, scoring, and movement styles.
+- `resources/fish_designs/*.tres` stores one character-design sheet per fish: role, silhouette, colors, pattern, optional texture, and swim animation numbers.
+- `scenes/fish_types/*.tscn` wires each fish to its design sheet.
+- `scripts/fish_types/*.gd` defines the gameplay behavior that is easier to express in code, such as zigzagging, slithering, bursting, tracking, scoring, and speed multipliers.
 - `assets/fish.svg` and `assets/icon.svg` are lightweight placeholder art.
+
+## Fish Design Storage
+
+Fish do not need many images at the prototype stage. Each fish currently uses one shared placeholder body texture plus procedural tail, fin, pattern, and swim settings from its `FishDesign` resource. Add a unique image only when the shape or detail cannot be sold with resource data anymore.
+
+Use this split when adding a fish:
+
+1. Create `resources/fish_designs/<fish_id>.tres` with the fish's character sheet and swim-loop values.
+2. Create a fish scene in `scenes/fish_types/` that instances `scenes/Fish.tscn` and assigns that design resource.
+3. Add a small script in `scripts/fish_types/` only if the fish needs special gameplay movement beyond the shared swim animation.
+4. Register the scene key in `FISH_TYPE_SCENES` inside `scripts/screens/game_screen.gd`.
 
 ## Validation Notes
 
