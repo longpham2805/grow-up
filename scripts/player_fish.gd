@@ -38,7 +38,7 @@ func get_radius() -> float:
 	return base_radius * size_value
 
 
-func _unhandled_input(event: InputEvent) -> void:
+func _input(event: InputEvent) -> void:
 	if not alive:
 		return
 
@@ -52,13 +52,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		_dragging = event.pressed
 		if event.pressed:
 			target_position = event.position
-	elif event is InputEventMouseMotion and _dragging:
+	elif event is InputEventMouseMotion and _dragging and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
 		target_position = event.position
 
 
 func _physics_process(delta: float) -> void:
 	if not alive:
 		return
+
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_dragging = true
+		target_position = get_global_mouse_position()
 
 	var margin := get_radius() * 0.55
 	var viewport_size := get_viewport_rect().size
@@ -84,4 +88,3 @@ func _update_size() -> void:
 	scale = Vector2.ONE * size_value
 	var heat := clampf((size_value - 1.0) / 1.4, 0.0, 1.0)
 	_body.modulate = Color(0.1, 0.84 - heat * 0.24, 0.95 - heat * 0.55, 1.0)
-

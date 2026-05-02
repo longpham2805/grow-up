@@ -8,7 +8,7 @@ A small Godot 4 mobile prototype for a fish-eats-fish game.
 2. Open this folder as a project.
 3. Run the main scene: `res://scenes/Main.tscn`.
 
-The project is set up for a portrait mobile viewport at `720x1280`. Mouse dragging works in desktop preview, and touch dragging works on mobile.
+The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragging works in desktop preview, and touch dragging works on mobile.
 
 ## Gameplay
 
@@ -31,7 +31,7 @@ The project is set up for a portrait mobile viewport at `720x1280`. Mouse draggi
 Godot is not currently installed on this machine's shell path, so the project has been statically checked but not launched here. After opening in Godot, verify:
 
 - The editor imports the SVG assets.
-- Drag movement feels responsive in a `720x1280` window.
+- Drag movement feels responsive in a `1280x720` window.
 - Fish spawn from the edges and do not appear directly on the player.
 - Smaller fish are edible, larger fish trigger game over, and restart resets the run.
 
