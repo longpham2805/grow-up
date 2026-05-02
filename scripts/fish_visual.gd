@@ -10,6 +10,7 @@ var _top_fin: Polygon2D = null
 var _bottom_fin_pivot: Node2D = null
 var _bottom_fin: Polygon2D = null
 var _pattern_layer: Node2D = null
+var _animated_sprite: AnimatedSprite2D = null
 
 
 static func get_design_value(design: Resource, property: String, fallback: Variant) -> Variant:
@@ -32,6 +33,15 @@ func apply_design(design: Resource, primary_color: Color) -> void:
 		return
 
 	_ensure_parts()
+
+	var sprite_frames := get_design_value(design, "sprite_frames", null) as SpriteFrames
+	if sprite_frames != null:
+		_apply_animated_sprite(design, sprite_frames)
+		return
+
+	_set_procedural_visible(true)
+	_animated_sprite.hide()
+	_animated_sprite.stop()
 
 	var body_texture: Texture2D = get_design_value(design, "body_texture", null)
 	_body.texture = body_texture if body_texture != null else _default_body_texture
@@ -60,6 +70,9 @@ func apply_design(design: Resource, primary_color: Color) -> void:
 
 
 func animate(design: Resource, age: float, seed: float) -> void:
+	if get_design_value(design, "sprite_frames", null) != null:
+		return
+
 	if _tail_pivot == null:
 		return
 
@@ -125,6 +138,36 @@ func _ensure_parts() -> void:
 	_pattern_layer.name = "Pattern"
 	_pattern_layer.z_index = 3
 	_visual.add_child(_pattern_layer)
+
+	_animated_sprite = AnimatedSprite2D.new()
+	_animated_sprite.name = "AnimatedBody"
+	_animated_sprite.z_index = 4
+	_animated_sprite.hide()
+	_visual.add_child(_animated_sprite)
+
+
+func _apply_animated_sprite(design: Resource, sprite_frames: SpriteFrames) -> void:
+	_set_procedural_visible(false)
+
+	_animated_sprite.sprite_frames = sprite_frames
+	var animation := str(get_design_value(design, "sprite_animation", "swim"))
+	if sprite_frames.has_animation(animation):
+		_animated_sprite.animation = animation
+	_animated_sprite.position = get_design_value(design, "sprite_offset", Vector2.ZERO)
+	_animated_sprite.scale = get_design_value(design, "sprite_scale", Vector2.ONE)
+	_animated_sprite.speed_scale = float(get_design_value(design, "sprite_speed_scale", 1.0))
+	_animated_sprite.modulate = Color.WHITE
+	_animated_sprite.show()
+	if not _animated_sprite.is_playing():
+		_animated_sprite.play()
+
+
+func _set_procedural_visible(is_visible: bool) -> void:
+	_body.visible = is_visible
+	_tail_pivot.visible = is_visible
+	_top_fin_pivot.visible = is_visible
+	_bottom_fin_pivot.visible = is_visible
+	_pattern_layer.visible = is_visible
 
 
 func _rebuild_pattern(design: Resource) -> void:

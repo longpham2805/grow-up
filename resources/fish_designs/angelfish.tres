@@ -1,6 +1,7 @@
-[gd_resource type="Resource" load_steps=2 format=3]
+[gd_resource type="Resource" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/fish_design.gd" id="1_design"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/angelfish_sprite_frames.tres" id="2_frames"]
 
 [resource]
 script = ExtResource("1_design")
@@ -23,6 +24,9 @@ top_fin_position = Vector2(-6, -30)
 top_fin_scale = Vector2(1.08, 1.25)
 bottom_fin_position = Vector2(5, 29)
 bottom_fin_scale = Vector2(1.0, 1.18)
+sprite_frames = ExtResource("2_frames")
+sprite_animation = "swim"
+sprite_scale = Vector2(0.24, 0.24)
 swim_style = "glide"
 swim_frequency = 3.0
 tail_amplitude = 0.13

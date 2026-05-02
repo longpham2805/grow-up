@@ -1,0 +1,53 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/angelfish-swim-sheet.png" id="1_utfbu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gsoxm"]
+atlas = ExtResource("1_utfbu")
+region = Rect2(0, 0, 362, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3auh3"]
+atlas = ExtResource("1_utfbu")
+region = Rect2(362, 0, 362, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ylxf"]
+atlas = ExtResource("1_utfbu")
+region = Rect2(724, 0, 362, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_skoas"]
+atlas = ExtResource("1_utfbu")
+region = Rect2(1086, 0, 362, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1i81"]
+atlas = ExtResource("1_utfbu")
+region = Rect2(1448, 0, 362, 724)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_12fqr"]
+atlas = ExtResource("1_utfbu")
+region = Rect2(1810, 0, 362, 724)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gsoxm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3auh3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ylxf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_skoas")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1i81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_12fqr")
+}],
+"loop": true,
+"name": &"swim",
+"speed": 8.0
+}]

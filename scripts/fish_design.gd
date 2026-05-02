@@ -25,6 +25,13 @@ class_name FishDesign
 @export var bottom_fin_position: Vector2 = Vector2(8.0, 24.0)
 @export var bottom_fin_scale: Vector2 = Vector2.ONE
 
+@export_group("Animated Sprite")
+@export var sprite_frames: SpriteFrames
+@export var sprite_animation: String = "swim"
+@export var sprite_scale: Vector2 = Vector2.ONE
+@export var sprite_offset: Vector2 = Vector2.ZERO
+@export_range(0.1, 3.0, 0.05) var sprite_speed_scale: float = 1.0
+
 @export_group("Animation")
 @export_enum("steady", "dart", "zigzag", "glide", "hover", "slither", "burst", "stalk") var swim_style: String = "steady"
 @export_range(0.5, 14.0, 0.1) var swim_frequency: float = 6.0

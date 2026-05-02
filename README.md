@@ -37,14 +37,17 @@ The project is set up for a landscape mobile viewport at `1280x720`. Mouse dragg
 
 ## Fish Design Storage
 
-Fish do not need many images at the prototype stage. Each fish currently uses one shared placeholder body texture plus procedural tail, fin, pattern, and swim settings from its `FishDesign` resource. Add a unique image only when the shape or detail cannot be sold with resource data anymore.
+Fish do not need many images at the prototype stage. Each fish can use procedural tail, fin, pattern, and swim settings from its `FishDesign` resource. When a design has `SpriteFrames`, `FishVisual` switches that fish to `AnimatedSprite2D`; otherwise it uses the procedural fallback.
+
+The angelfish currently has a generated six-frame swim sheet in `assets/sprites/angelfish-swim-sheet.png`, sliced by `assets/sprites/angelfish_sprite_frames.tres`.
 
 Use this split when adding a fish:
 
 1. Create `resources/fish_designs/<fish_id>.tres` with the fish's character sheet and swim-loop values.
-2. Create a fish scene in `scenes/fish_types/` that instances `scenes/Fish.tscn` and assigns that design resource.
-3. Add a small script in `scripts/fish_types/` only if the fish needs special gameplay movement beyond the shared swim animation.
-4. Register the scene key in `FISH_TYPE_SCENES` inside `scripts/screens/game_screen.gd`.
+2. Optionally add a sprite sheet and `SpriteFrames` resource when the fish needs hand-drawn frame animation.
+3. Create a fish scene in `scenes/fish_types/` that instances `scenes/Fish.tscn` and assigns that design resource.
+4. Add a small script in `scripts/fish_types/` only if the fish needs special gameplay movement beyond the shared swim animation.
+5. Register the scene key in `FISH_TYPE_SCENES` inside `scripts/screens/game_screen.gd`.
 
 ## Validation Notes
 
